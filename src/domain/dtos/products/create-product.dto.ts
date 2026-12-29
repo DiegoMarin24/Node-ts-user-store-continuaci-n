@@ -1,3 +1,5 @@
+import { Validators } from "../../../config";
+
 export class CreateProductDto {
 
     private constructor (
@@ -22,8 +24,12 @@ export class CreateProductDto {
         } = props;
 
         if(!name) return ['missing name'];
+
         if(!user) return ['missing user'];
+        if( !Validators.isMongoID(user) ) return ['Invalid User ID']
+
         if(!category) return ['missing category'];
+        if(!Validators.isMongoID(category)) return ['Invalid User ID']
 
         return[
             undefined,
