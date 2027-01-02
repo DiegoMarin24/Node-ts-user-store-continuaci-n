@@ -26,11 +26,6 @@ export class FileUploadController {
   uploadFile = ( req: Request, res: Response ) => {
 
     const type = req.params.type;
-    const validTypes = ['users','products','categories'];
-    if( !validTypes.includes(type)){
-      return res.status(400).json({ error: `invalid type ${ type }, valid ones ${ validTypes }`});
-    }
-
     const file = req.files?.file as UploadedFile | undefined;
 
     if ( !file ) {
@@ -47,12 +42,7 @@ export class FileUploadController {
   uploadMultipleFiles = ( req: Request, res: Response ) => {
 
     const type = req.params.type;
-    const validTypes = ['users','products','categories'];
-    if( !validTypes.includes(type)){
-      return res.status(400).json({ error: `invalid type ${ type }, valid ones ${ validTypes }`});
-    }
-
-  const files = req.body.files as UploadedFile[];
+    const files = req.body.files as UploadedFile[];
 
     this.fileUploadService.uploadMultiple( files, `uploads/${ type }` )
       .then( uploaded => res.json(uploaded) )
