@@ -31,13 +31,6 @@ export class FileUploadController {
       return res.status(400).json({ error: `invalid type ${ type }, valid ones ${ validTypes }`});
     }
 
-    if(!req.files || Object.keys(req.files).length === 0) {
-      return res.status(400).json({ error: 'No files were selected.' });
-    }
-
-    console.log( req.files ); // temporal: muestra la key que está llegando
-
-
     const file = req.files?.file as UploadedFile | undefined;
 
     if ( !file ) {
